@@ -59,6 +59,21 @@ under a stronger assumption (see below).
 a scalar system, so their hypotheses can be satisfied. `PCBFProblem.exists_isRobustlyInvariant_exact`
 shows that the invariance assumption of Theorem 5 holds without errors and disturbances.
 
+`integratorProblem_nonVacuous` applies Theorems 1, 2, 3 and 5 to a problem in which the inputs, the
+disturbances, the horizon and the approximation error are all non-trivial: the integrator
+$x^+ = x + u + w$ with $\mathcal{U} = [-1, 1]$, the constraint $|x| \le 2$, the horizon $N = 2$ with
+$\Delta_1 = 1$, the terminal CBF $h_f(x) = |x| - 1/2$ on $[-1, 1]$, the disturbances
+$\mathcal{W} = [-1/4, 1/4]$ and, for Theorem 5, the approximation
+$\hat h_{\mathrm{PB}}(x) = h_{\mathrm{PB}}(x) + \min\{1, |x|\}/8$ with $\epsilon_h = 1/8$
+(`integratorApprox`). The robust invariance of $\mathcal{D}_{\mathrm{PB}}$ which Theorem 5 assumes
+is proved for this problem, for every continuous approximation with error at most $1/8$
+(`integratorProblem_isRobustlyInvariant`). On the same problem $\bar h_{\mathrm{PB}}(0) \le -1/2$,
+so that $h_{\mathrm{CE}}(0) < 0 = h_{\mathrm{PB}}(0)$ (`integratorProblem_hbarPB_neg`),
+$\Delta h_{\mathrm{PB}}(9/4) > 0$ with
+$9/4 \in \mathcal{D}_{\mathrm{PB}} \setminus \mathcal{S}_{\mathrm{PB}}$
+(`integratorProblem_ΔhPB_pos`), and the approximation $h_{\mathrm{PB}}(x) - \min\{1, |x|\}/4$
+satisfies the hypotheses of `isCBFWith_approx` (`integratorProblem_isCBFWith_approx`).
+
 ### Not formalized
 
 - The numerical examples of Section VI and the sampling method (Algorithm 2 and the appendix).
